@@ -1,0 +1,646 @@
+# Backlog PCGL
+
+_Última sincronización: 2026-04-22T01:19:11Z_
+_Total: 200 HUs_
+
+> Fuente de verdad para las skills del proyecto. Actualiza con `cm backlog-sync`.
+> Las HUs descargadas en detalle viven en `workspace/<KEY>/HU.md` (+ adjuntos).
+
+## Índice completo
+
+- **PCGL-1** — Buros_2_1_Configuracion_Credenciales_Endpoints_Ambientes_Infornet
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-3** — Buros_1_1 — Configuración de credenciales, endpoints, ambientes y feature flags TUCA
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-4** — Buros_1_2 — Conector STS: construcción de request XML, consulta y manejo de errores para los 3 métodos
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-5** — Buros_1_3 — Parseo, normalización al modelo canónico y almacenamiento dual
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-6** — Buros_1_4 — Catálogos TUCA: persistencia en BD, seed data, API de consulta y homologación de marcas del vector histórico
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-7** — Buros_1_5 — API trigger de consulta al buró, contabilización y auditoría
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-9** — Buros_1_7 — Seeding inicial del árbol de datos TUCA — Score Credit Vision (Calificación 133)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-10** — Buros_1_8 — Seeding inicial del árbol de datos TUCA — Income Estimator (Calificación 222)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-13** — Buros_1_6_Seeding_Arbol_TUCA_Metodo11_RHC
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-14** — Burós_TUCA
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-24** — Buros_2_1 — Configuración de credenciales, endpoints, ambientes y WSDL Infornet
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-35 — Burós_INFORNET
+- **PCGL-26** — Buros_2_3 — Parseo de CDATA, normalización al modelo canónico y almacenamiento dual Infornet
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-35 — Burós_INFORNET
+- **PCGL-27** — Buros 2.4: Catalogos Infornet BD API Homologacion
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-35 — Burós_INFORNET
+- **PCGL-31** — Buros_2_2_Conector_SOAP_Busqueda_Estudio_Cadena
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-35 — Burós_INFORNET
+- **PCGL-33** — Buros_2_5_API_Trigger_Orquestacion_Cadena_Auditoria
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-35 — Burós_INFORNET
+- **PCGL-34** — Buros_2_6_Seeding_Arbol_Infornet_EstudioPersona
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-35 — Burós_INFORNET
+- **PCGL-35** — Burós_INFORNET
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-36** — BACK.1.1.AJUSTE — Comportamiento de credenciales de burós en creación de cuentas a clientes
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-37** — BACK.6.1.AJUSTE — Comportamiento de credenciales de burós en el builder y editor de planes
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-38** — CON.1.1 — Habilitar módulo de Conexiones en el sidebar del tenant
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-39** — CON.1.2 — Administrador de Credenciales de Burós
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-40** — CON.1.3 — URLs de ambientes de burós parametrizables
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-41** — ORG.1.X — Permiso "Configurar credenciales de buró"
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-42** — PROD.10.1.AJUSTE — Validación de credenciales de producción antes de publicar en estado Activo
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-43** — HUs — Flujo de Simulaciones y Administrador de Credenciales de Burós
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-44** — SIM.1 — Validación de credenciales previa a simulación en el Product Builder
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-45** — SIM.2 — Validación de credenciales al enviar formulario en producto estado Test
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-46 — Flujo_Simulaciones
+- **PCGL-46** — Flujo_Simulaciones
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-47** — LIST.1.1.4 — Tipos de listas restrictivas: Lista Negra y Lista Blanca
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-50 — Ajustes_flujo_listas
+- **PCGL-48** — LIST.1.1.5 — Agregar lista tipo Tabla (Tabla de decisión)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-50 — Ajustes_flujo_listas
+- **PCGL-49** — LIST.3.2 — Edición de lista tipo Tabla (Tabla de decisión)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-50 — Ajustes_flujo_listas
+- **PCGL-50** — Ajustes_flujo_listas
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-51** — Descripción funcional — DSLE15.3: Propagación automática de campos al formulario del producto
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-53** — DSLE_1_2 — SpotlightSelector para elementos del nodo: crear, seleccionar existente y copiar al modificar
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-54** — DSLE_1_3 — Color Final del Nodo — Modo por Defecto (primera política verdadera gana — evaluación secuencial)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-55** — DSLE_1_4 — Color Final del Nodo — Modo Personalizado (reglas condicionales configurables)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-56** — DSLE_1_5 — Configuración de Acciones por Resultado (semáforo: 4 colores con acción, destino y reason code)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-57** — DSLE_1_6 — Reason Codes — Selector con búsqueda Spotlight y creación inline
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-58** — DSLE_1_7 — Tabla extensible de reason codes de error para color gris (`error_reason_codes`)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-59** — DSLE_2_10 — LOOKUP_MULTI: Búsqueda Multi-columna en Tablas de Decisión
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-60** — DSLE_2_1 — Layout del Editor DSL Avanzado (modal full-screen dos carriles)
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-62** — DSLE_2_3 — Sidebar de Orígenes — Campos y Catálogos
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-63** — DSLE_2_4_v2 — Sidebar de Orígenes — Conexiones y Burós: disponibilidad condicionada al Nodo de Conexiones
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-64** — DSLE_2_5 — Sidebar de Orígenes — Listas (AML/Negras/Blancas) y función COINCIDE
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-65** — DSLE_2_6 — QuickSwitchers y Catálogos de Opciones Conocidas
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-66** — DSLE_2_7 — Paleta de Funciones DSL
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-68** — DSLE-2-9 — QuickSwitcher de buckets del vector histórico TUCA
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-69** — DSLE_3_1 — Variables DSL: Sidebar y Editor de Variables
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-70** — DSLE_3_2 — Constantes DSL: Sidebar y Creación Rápida
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-71** — DSLE_4_1 — Nodo de Scoring: Modo Sin Ponderar (Scores Independientes)
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-72** — DSLE_4_2 — Nodo de Scoring: Modo Scorecard Ponderado
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-73** — cDSLE_4_3 — Variables DSL de Scoring y Sidebar de Scoring/Scorecards
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-74** — DSLE_5_1 — Manifiesto de campos de entrada mínimos por buró y método (`buro_input_manifest`)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-75** — DSLE_5_1 — Validaciones de Expresión DSL en el Editor
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-76** — DSLE_5_2 — Validaciones de Nodo, Acciones y Guardado del Builder
+  - Tipo: Historia · Estado: En curso · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-77** — DSLE_6_1 — Flags de Uso de Burós y Listas por Nodo + Control de Modales DSL
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-78** — DSLE_6_2 — Punto de Entrada Unificado Builder → DSL Editor Modal
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-79** — DSLE_7_1 — Ajuste: Eliminación del Nodo Factor de Riesgo y actualización de la paleta del builder
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-80** — DSLE_7_2 — Ajuste: Migración del editor de reglas lineal al Editor DSL Avanzado
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-81** — DSLE_1_1_Estructura_del_Nodo_de_Politica_Unificado
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-82** — DSLE_2_2_Sistema_de_Chips_y_Tokenizacion
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-83** — DSLE_2_8_Catalogo_de_Funciones_DSL
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-84** — DSL_Rule_Builder_Engine
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-85** — MOTOR_10: Evaluación de Nodos de Segmentación
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-86** — MOTOR_11_v3 — Determinación de Resultado Final: inclusión del nodo de tipo `conexion` en la jerarquía global de colores
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-90** — MOTOR_2.1 — Intérprete DSL: resolución de variables con `buro_fields_inferidos` y validación de disponibilidad de burós por Nodo de Conexiones
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-93** — MOTOR_3: Resolución de Credenciales por Jerarquía de Usuario
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 1 · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-94** — MOTOR_4_v2 — Invocación de Burós: orquestación condicionada al Nodo de Conexiones, toggle actualizado y restricción de unicidad por flujo
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-95** — MOTOR_5_Nodo_Buros_Builder_Configuracion_Situaciones
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-96** — MOTOR_6_v2 — Interpretación de Respuestas de Burós: output estructurado SituacionRespuesta para el Nodo de Conexiones
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-100** — MOTOR_12_Contabilizacion_Consumos_Estadisticas
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-101** — MOTOR_13_Ejecucion_Motor_Modo_Simulacion
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-102** — MOTOR_1_Inicializacion_Motor_Registro_Evaluacion
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 1 · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-103** — MOTOR_2_Interprete_DSL_Expresiones_Variables_v2
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 1 · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-104** — MOTOR_2B_Evaluacion_Funciones_DSL_Runtime_v3
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 1 · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-105** — MOTOR_7_Matching_Listas_AML_Restrictivas
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-106** — MOTOR_8_Evaluacion_Nodos_Politica_KO_v2
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-107** — MOTOR_9_Evaluacion_Nodos_Scoring
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-108** — Motor_de_evaluación
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-109** — PROD.CX.1 — Paleta de nodos: incorporación del Nodo de Conexiones en primera posición
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 2 · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-110** — PROD.CX.2 — Creación y representación visual del Nodo de Conexiones en el canvas del builder
+  - Tipo: Historia · Estado: Control de calidad · Sprint: PCGL Sprint 2 · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-111** — PROD.CX.3A_v2 — Modal de configuración del Nodo de Conexiones: restricción de unicidad de burós por flujo en el selector
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-112** — PROD.CX.3 — Modal de configuración del Nodo de Conexiones: nombre, selector de burós y comportamiento por situación
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-113** — PROD.CX.3A — Modal de configuración del Nodo de Conexiones: nombre del nodo y selector de burós/conexiones
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-114** — PROD.CX.3B — Modal de configuración del Nodo de Conexiones: comportamiento por situación (semáforo, acción, RC inline y nodo destino)
+  - Tipo: Historia · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-115** — PROD.CX.4 — Persistencia de la configuración del Nodo de Conexiones: modelo de datos y contrato de API
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-116** — PROD.CX.5 — Ajuste motor DSL/Runtime: inferencia de valor cero para campos de buró no retornados
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-117** — PROD.CX.6 — Comportamiento del motor en runtime al ejecutar el Nodo de Conexiones: enrutamiento según situación, semáforo y acción
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-118** — PROD.CX.6A — Runtime del Nodo de Conexiones: llegada al nodo, invocación paralela de burós y clasificación de situación con semáforo (Pasos 1–4)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-119** — PROD.CX.6B — Runtime del Nodo de Conexiones: ejecución de acciones (Continuar, Finalizar, Saltar a nodo), activación de inferencia de campos y registro en expediente (Paso 5)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-120** — PROD.CX.7 — Propagación automática de campos del formulario al guardar un Nodo de Conexiones
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-121 — Nodo_Conexiones
+- **PCGL-121** — Nodo_Conexiones
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-122** — PROD.8.2.AJUSTE — Traslado del selector de tipo de persona al inicio del builder de productos
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-127 — Ajuste_flujo_homologación_campos
+- **PCGL-123** — PROD.8.N0 — Nombres homologados por defecto para campos de TUCA e Infornet en el Administrador de Campos
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-127 — Ajuste_flujo_homologación_campos
+- **PCGL-124** — PROD.8.N1 — Asistente de preparación de campos del formulario: apertura, estructura y auto-agrupación inicial
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-127 — Ajuste_flujo_homologación_campos
+- **PCGL-125** — PROD.8.N2 — Asistente de preparación de campos: interacciones drag & drop, agrupación, edición inline y separación de orígenes
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-127 — Ajuste_flujo_homologación_campos
+- **PCGL-126** — PROD.8.N3 — Asistente de preparación de campos: confirmación, acceso posterior y comportamiento post-publicación
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-127 — Ajuste_flujo_homologación_campos
+- **PCGL-127** — Ajuste_flujo_homologación_campos
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-128** — PROD.RES.10 — Permisos del módulo Resultados/Expediente en sistema de roles
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-129** — PROD.RES.11 — Obtención de datos del motor (API de resultados)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-130** — PROD.RES.1 — Submódulo Resultados: acceso y navegación
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-131** — PROD.RES.2 — Tabla de resultados: columnas, filtros, indicadores live y acciones
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-132** — PROD.RES.3 — Cambio de decisión manual (modal para semáforo AMARILLO)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-133** — PROD.RES.4 — Expediente de evaluación: modal full-screen, secciones colapsables
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-134** — PROD.RES.5 — Flujo de evaluación visual y sección de información de solicitud
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-135** — PROD.RES.6 — Resultados de cálculos, KO, políticas/segmentación y scoring
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-136** — PROD.RES.7 — Informe TUCA: estructura, vector histórico y visualización
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-137** — PROD.RES.8 — Informe INFORNET: estructura, métricas agregadas y visualización
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-138** — PROD.RES.9 — Descarga del expediente (print por permisos de sección)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-139 — Módulo_Resultados
+- **PCGL-139** — Módulo_Resultados
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-140** — ACC.AJ.1.1.1 — Sign Up: Envío y validación de OTP (correo externo)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-141** — ACC.AJ.1.1.2 — Sign Up: Validación de correo corporativo (feature flag)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-142** — ACC.AJ.1.1.3 — Sign Up: Asignación automática a tenant existente y creación de solicitud
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-143** — ACC.AJ.1.1.4 — Sign Up: Creación automática de tenant nuevo con licencia Trial
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-144** — ACC.AJ.1.1.5 — Activación de cuenta: enlace 48h, aceptación/rechazo por admin, y activación tardía por Sign Up
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-145** — ACC.AJ.1.1.6 — Modificar plantilla de activación de cuenta
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-147** — AJ Validaciones y campos obligatorios en modales de nodos (KO, Segmentación, Política, Factor de riesgo, Scoring)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-148** — AJ Centrar pill inicial en canvas vacío (builder de flujos de precalificación)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-149** — AJ Builder de flujos: modales XL (principal y secundarios) con header/pie fijos y scroll interno
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-150** — AJ Spinner de validación de disponibilidad de campos al editar nodos (evitar advertencias fantasma)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-151** — PROD.AJ.1.1.1 — Performance en Paso 1 (Listas) y Paso 2 (Burós): carga + validación de uso al desmarcar
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-152** — PROD.AJ.1.1.2 — Performance en Paso 3: dropdowns Origen/Campo y edición de nodos configurados
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-153** — PROD.AJ.1.1.3 — Performance en administradores y resúmenes dependientes del catálogo de campos
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-154** — PROD.AJ.1.1.4 — Performance en Paso 4: carga de campos para homologación final al formulario
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-155** — Ajustar nombre acceso directo administrador de  listados frecuentes
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-156** — PROD.AJ.1.2.1 — Campos básicos: identificación por país (persona natural y jurídica) + homologación identification_number
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-157** — PROD.AJ.1.2.2 — Validación de teléfono por país (builder de formularios + formulario)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-158** — PROD.AJ.1.2.3 — Validación de moneda por país (builder de formularios + formulario)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-159** — PROD.AJ.1.3.1 — Renombrar producto en estado Borrador o Inactivo: edición inline directa con validación y toast de éxito
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-160** — PROD.AJ.1.3.2 — Renombrar producto en estado Activo con modal de confirmación: edición inline con confirmación explícita
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-161** — PROD.AJ.1.4.1 — Detección de cambios reales en el wizard de edición de producto activo
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-162** — PROD.AJ.1.4.2 — Modal de confirmación de borrador al cambiar de paso con cambios detectados
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-163** — PROD.AJ.1.4.3 — Modal de confirmación de borrador en eventos de salida del wizard
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-164** — ACC.AJ.2.1.1 — Parámetros de sesión por canal y override por tenant (feature flag)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-165** — ACC.AJ.2.1.2 — Token refresh Firebase + token interno (web y backoffice) con reintentos
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-166** — ACC.AJ.2.1.3 — Cierre automático por inactividad y redirección inmediata a login
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-167** — ACC.AJ.2.1.4 — Logout por session lifetime (incluye caso sin redirección por expiración técnica)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-168** — ACC.AJ.2.1.5 — Blacklist por tenant: invalidación de tokens (Firebase + interno), auditoría e idempotencia
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-169** — ACC.AJ.2.1.6 — Depuración automática y parametrizable de blacklist por tenant
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-170** — ACC.AJ.2.1.7 — Invalidación de sesiones en todos los dispositivos por cambio de contraseña y cambio de rol
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-171** — Inhabilitar la opción “Generar plantilla Excel” en la configuración del formulario
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-172** — Opción de carga masiva inhabilitada con indicador “Próximamente”
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-173** — Previsualización del formulario en la vista detallada del producto (tercera pestaña)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-174 — HU_Ajustes
+- **PCGL-174** — HU_Ajustes
+  - Tipo: Epic · Estado: Tareas por hacer · Sprint: — · Épica: —
+- **PCGL-175** — DSLE_1_8_Nodo_KO_Configuracion_Modal
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-176** — DSLE_1_9_Nodo_Segmentacion_Configuracion_Modal
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-177** — DSLE_1_8_Nodo_KO_Configuracion_Modal
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-178** — DSLE_1_9 — Nodo de Segmentación: Configuración del Modal (Segmentos, Destinos y Ruta por Defecto)
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-179** — DSLE_8_1 — Persistencia y Generación de Identificadores de Nodo, Elemento y Regla
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-84 — DSL_Rule_Builder_Engine
+- **PCGL-180** — MOTOR_14 — Generación de IDs de Validación en Runtime para Trazabilidad
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-181** — Buros_1_9_Vigencia_Cache_Respuestas_TUCA
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-14 — Burós_TUCA
+- **PCGL-182** — Buros_2_7_Vigencia_Cache_Respuestas_Infornet
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-35 — Burós_INFORNET
+- **PCGL-183** — MOTOR_15_Cache_Respuestas_Buros_Cross_Evaluation
+  - Tipo: Historia · Estado: Tareas por hacer · Sprint: — · Épica: PCGL-108 — Motor_de_evaluación
+- **PCGL-184** — Inicialización Motor
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-185** — Intérprete DSL Expresiones Variables v2
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-186** — Evaluación Funciones DSL Runtime v2
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-187** — Resolución Credenciales Jerarquía
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-188** — Configuración Credenciales TUCA
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-189** — Conector STS Request Builder 3 Métodos
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-190** — Parseo Normalización Almacenamiento Dual TUCA
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-191** — API Trigger Contabilización Auditoría
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-192** — Layout del Editor DSL Avanzado
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-193** — Sistema de Chips y Tokenización
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-194** — Sidebar Campos Básicos y Catálogos
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-195** — Sidebar Conexiones Burós v2
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-196** — Sidebar Listas y COINCIDE
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-197** — QuickSwitchers y Catálogos de Opciones
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-198** — Paleta de Funciones DSL
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-199** — Catálogo de Funciones DSL
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-200** — Variables DSL Creación y Sideba
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-201** — Constantes DSL Creación y Sidebar
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-202** — Habilitar Módulo Conexiones Sidebar
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-203** — Administrador Credenciales Burós
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-204** — URLs Ambientes Burós Parametrizables
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-205** — Nodo Scoring Modo Sin Ponderar
+  - Tipo: Subtask · Estado: En curso · Sprint: PCGL Sprint 1 · Épica: —
+- **PCGL-206** — Buros_1_4 — Catálogos TUCA: persistencia en BD, seed data, API de consulta y homologación de marcas del vector histórico
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-207** — Buros_1_6_Seeding_Arbol_TUCA_Metodo11_RHC
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-208** — Buros_2_1 — Configuración de credenciales, endpoints, ambientes y WSDL Infornet
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-209** — Buros_2_1_Configuracion_Credenciales_Endpoints_Ambientes_Infornet
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-211** — Buros_2_2_Conector_SOAP_Busqueda_Estudio_Cadena
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-212** — Buros_2_3 — Parseo de CDATA, normalización al modelo canónico y almacenamiento dual Infornet
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-213** — Buros 2.4: Catalogos Infornet BD API Homologacion
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-214** — Buros_2_5_API_Trigger_Orquestacion_Cadena_Auditoria
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-215** — Invocación Burós Orquestación Reintentos
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-216** — MOTOR_6_v2 — Interpretación de Respuestas de Burós: output estructurado SituacionRespuesta para el Nodo de Conexiones
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-217** — DSLE-2-9 — QuickSwitcher de buckets del vector histórico TUCA
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-218** — DSLE_4_2 — Nodo de Scoring: Modo Scorecard Ponderado
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-219** — DSLE_4_3 — Variables DSL de Scoring y Sidebar de Scoring/Scorecards
+  - Tipo: Subtask · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-220** — PROD.CX.1 — Paleta de nodos: incorporación del Nodo de Conexiones en primera posición
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-221** — PROD.CX.2 — Creación y representación visual del Nodo de Conexiones en el canvas del builder
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-222** — PROD.CX.3 — Modal de configuración del Nodo de Conexiones: nombre, selector de burós y comportamiento por situación
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-223** — PROD.CX.3A — Modal de configuración del Nodo de Conexiones: nombre del nodo y selector de burós/conexiones
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-224** — PROD.CX.3B — Modal de configuración del Nodo de Conexiones: comportamiento por situación (semáforo, acción, RC inline y nodo destino)
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-225** — PROD.CX.3A_v2 — Modal de configuración del Nodo de Conexiones: restricción de unicidad de burós por flujo en el selector
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-226** — DSLE_2_10 — LOOKUP_MULTI: Búsqueda Multi-columna en Tablas de Decisión
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-227** — DSLE_5_1 — Validaciones de Expresión DSL en el Editor
+  - Tipo: Subtask · Estado: Control de calidad · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-228** — DSLE_5_1 — Manifiesto de campos de entrada mínimos por buró y método (`buro_input_manifest`)
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-229** — DSLE_6_2 — Punto de Entrada Unificado Builder → DSL Editor Modal
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-230** — DSLE_1_6 — Reason Codes — Selector con búsqueda Spotlight y creación inline
+  - Tipo: Subtask · Estado: En curso · Sprint: PCGL Sprint 2 · Épica: —
+- **PCGL-231** — DSLE_5_2 — Validaciones de Nodo, Acciones y Guardado del Builder
+  - Tipo: Subtask · Estado: Tareas por hacer · Sprint: — · Épica: —
+
+## Por épica
+
+### PCGL-108 — Motor_de_evaluación
+- PCGL-85 — MOTOR_10: Evaluación de Nodos de Segmentación
+- PCGL-86 — MOTOR_11_v3 — Determinación de Resultado Final: inclusión del nodo de tipo `conexion` en la jerarquía global de colores
+- PCGL-90 — MOTOR_2.1 — Intérprete DSL: resolución de variables con `buro_fields_inferidos` y validación de disponibilidad de burós por Nodo de Conexiones
+- PCGL-93 — MOTOR_3: Resolución de Credenciales por Jerarquía de Usuario
+- PCGL-94 — MOTOR_4_v2 — Invocación de Burós: orquestación condicionada al Nodo de Conexiones, toggle actualizado y restricción de unicidad por flujo
+- PCGL-95 — MOTOR_5_Nodo_Buros_Builder_Configuracion_Situaciones
+- PCGL-96 — MOTOR_6_v2 — Interpretación de Respuestas de Burós: output estructurado SituacionRespuesta para el Nodo de Conexiones
+- PCGL-100 — MOTOR_12_Contabilizacion_Consumos_Estadisticas
+- PCGL-101 — MOTOR_13_Ejecucion_Motor_Modo_Simulacion
+- PCGL-102 — MOTOR_1_Inicializacion_Motor_Registro_Evaluacion
+- PCGL-103 — MOTOR_2_Interprete_DSL_Expresiones_Variables_v2
+- PCGL-104 — MOTOR_2B_Evaluacion_Funciones_DSL_Runtime_v3
+- PCGL-105 — MOTOR_7_Matching_Listas_AML_Restrictivas
+- PCGL-106 — MOTOR_8_Evaluacion_Nodos_Politica_KO_v2
+- PCGL-107 — MOTOR_9_Evaluacion_Nodos_Scoring
+- PCGL-180 — MOTOR_14 — Generación de IDs de Validación en Runtime para Trazabilidad
+- PCGL-183 — MOTOR_15_Cache_Respuestas_Buros_Cross_Evaluation
+
+### PCGL-121 — Nodo_Conexiones
+- PCGL-109 — PROD.CX.1 — Paleta de nodos: incorporación del Nodo de Conexiones en primera posición
+- PCGL-110 — PROD.CX.2 — Creación y representación visual del Nodo de Conexiones en el canvas del builder
+- PCGL-111 — PROD.CX.3A_v2 — Modal de configuración del Nodo de Conexiones: restricción de unicidad de burós por flujo en el selector
+- PCGL-112 — PROD.CX.3 — Modal de configuración del Nodo de Conexiones: nombre, selector de burós y comportamiento por situación
+- PCGL-113 — PROD.CX.3A — Modal de configuración del Nodo de Conexiones: nombre del nodo y selector de burós/conexiones
+- PCGL-114 — PROD.CX.3B — Modal de configuración del Nodo de Conexiones: comportamiento por situación (semáforo, acción, RC inline y nodo destino)
+- PCGL-115 — PROD.CX.4 — Persistencia de la configuración del Nodo de Conexiones: modelo de datos y contrato de API
+- PCGL-116 — PROD.CX.5 — Ajuste motor DSL/Runtime: inferencia de valor cero para campos de buró no retornados
+- PCGL-117 — PROD.CX.6 — Comportamiento del motor en runtime al ejecutar el Nodo de Conexiones: enrutamiento según situación, semáforo y acción
+- PCGL-118 — PROD.CX.6A — Runtime del Nodo de Conexiones: llegada al nodo, invocación paralela de burós y clasificación de situación con semáforo (Pasos 1–4)
+- PCGL-119 — PROD.CX.6B — Runtime del Nodo de Conexiones: ejecución de acciones (Continuar, Finalizar, Saltar a nodo), activación de inferencia de campos y registro en expediente (Paso 5)
+- PCGL-120 — PROD.CX.7 — Propagación automática de campos del formulario al guardar un Nodo de Conexiones
+
+### PCGL-127 — Ajuste_flujo_homologación_campos
+- PCGL-122 — PROD.8.2.AJUSTE — Traslado del selector de tipo de persona al inicio del builder de productos
+- PCGL-123 — PROD.8.N0 — Nombres homologados por defecto para campos de TUCA e Infornet en el Administrador de Campos
+- PCGL-124 — PROD.8.N1 — Asistente de preparación de campos del formulario: apertura, estructura y auto-agrupación inicial
+- PCGL-125 — PROD.8.N2 — Asistente de preparación de campos: interacciones drag & drop, agrupación, edición inline y separación de orígenes
+- PCGL-126 — PROD.8.N3 — Asistente de preparación de campos: confirmación, acceso posterior y comportamiento post-publicación
+
+### PCGL-139 — Módulo_Resultados
+- PCGL-128 — PROD.RES.10 — Permisos del módulo Resultados/Expediente en sistema de roles
+- PCGL-129 — PROD.RES.11 — Obtención de datos del motor (API de resultados)
+- PCGL-130 — PROD.RES.1 — Submódulo Resultados: acceso y navegación
+- PCGL-131 — PROD.RES.2 — Tabla de resultados: columnas, filtros, indicadores live y acciones
+- PCGL-132 — PROD.RES.3 — Cambio de decisión manual (modal para semáforo AMARILLO)
+- PCGL-133 — PROD.RES.4 — Expediente de evaluación: modal full-screen, secciones colapsables
+- PCGL-134 — PROD.RES.5 — Flujo de evaluación visual y sección de información de solicitud
+- PCGL-135 — PROD.RES.6 — Resultados de cálculos, KO, políticas/segmentación y scoring
+- PCGL-136 — PROD.RES.7 — Informe TUCA: estructura, vector histórico y visualización
+- PCGL-137 — PROD.RES.8 — Informe INFORNET: estructura, métricas agregadas y visualización
+- PCGL-138 — PROD.RES.9 — Descarga del expediente (print por permisos de sección)
+
+### PCGL-14 — Burós_TUCA
+- PCGL-1 — Buros_2_1_Configuracion_Credenciales_Endpoints_Ambientes_Infornet
+- PCGL-3 — Buros_1_1 — Configuración de credenciales, endpoints, ambientes y feature flags TUCA
+- PCGL-4 — Buros_1_2 — Conector STS: construcción de request XML, consulta y manejo de errores para los 3 métodos
+- PCGL-5 — Buros_1_3 — Parseo, normalización al modelo canónico y almacenamiento dual
+- PCGL-6 — Buros_1_4 — Catálogos TUCA: persistencia en BD, seed data, API de consulta y homologación de marcas del vector histórico
+- PCGL-7 — Buros_1_5 — API trigger de consulta al buró, contabilización y auditoría
+- PCGL-9 — Buros_1_7 — Seeding inicial del árbol de datos TUCA — Score Credit Vision (Calificación 133)
+- PCGL-10 — Buros_1_8 — Seeding inicial del árbol de datos TUCA — Income Estimator (Calificación 222)
+- PCGL-13 — Buros_1_6_Seeding_Arbol_TUCA_Metodo11_RHC
+- PCGL-181 — Buros_1_9_Vigencia_Cache_Respuestas_TUCA
+
+### PCGL-174 — HU_Ajustes
+- PCGL-140 — ACC.AJ.1.1.1 — Sign Up: Envío y validación de OTP (correo externo)
+- PCGL-141 — ACC.AJ.1.1.2 — Sign Up: Validación de correo corporativo (feature flag)
+- PCGL-142 — ACC.AJ.1.1.3 — Sign Up: Asignación automática a tenant existente y creación de solicitud
+- PCGL-143 — ACC.AJ.1.1.4 — Sign Up: Creación automática de tenant nuevo con licencia Trial
+- PCGL-144 — ACC.AJ.1.1.5 — Activación de cuenta: enlace 48h, aceptación/rechazo por admin, y activación tardía por Sign Up
+- PCGL-145 — ACC.AJ.1.1.6 — Modificar plantilla de activación de cuenta
+- PCGL-147 — AJ Validaciones y campos obligatorios en modales de nodos (KO, Segmentación, Política, Factor de riesgo, Scoring)
+- PCGL-148 — AJ Centrar pill inicial en canvas vacío (builder de flujos de precalificación)
+- PCGL-149 — AJ Builder de flujos: modales XL (principal y secundarios) con header/pie fijos y scroll interno
+- PCGL-150 — AJ Spinner de validación de disponibilidad de campos al editar nodos (evitar advertencias fantasma)
+- PCGL-151 — PROD.AJ.1.1.1 — Performance en Paso 1 (Listas) y Paso 2 (Burós): carga + validación de uso al desmarcar
+- PCGL-152 — PROD.AJ.1.1.2 — Performance en Paso 3: dropdowns Origen/Campo y edición de nodos configurados
+- PCGL-153 — PROD.AJ.1.1.3 — Performance en administradores y resúmenes dependientes del catálogo de campos
+- PCGL-154 — PROD.AJ.1.1.4 — Performance en Paso 4: carga de campos para homologación final al formulario
+- PCGL-155 — Ajustar nombre acceso directo administrador de  listados frecuentes
+- PCGL-156 — PROD.AJ.1.2.1 — Campos básicos: identificación por país (persona natural y jurídica) + homologación identification_number
+- PCGL-157 — PROD.AJ.1.2.2 — Validación de teléfono por país (builder de formularios + formulario)
+- PCGL-158 — PROD.AJ.1.2.3 — Validación de moneda por país (builder de formularios + formulario)
+- PCGL-159 — PROD.AJ.1.3.1 — Renombrar producto en estado Borrador o Inactivo: edición inline directa con validación y toast de éxito
+- PCGL-160 — PROD.AJ.1.3.2 — Renombrar producto en estado Activo con modal de confirmación: edición inline con confirmación explícita
+- PCGL-161 — PROD.AJ.1.4.1 — Detección de cambios reales en el wizard de edición de producto activo
+- PCGL-162 — PROD.AJ.1.4.2 — Modal de confirmación de borrador al cambiar de paso con cambios detectados
+- PCGL-163 — PROD.AJ.1.4.3 — Modal de confirmación de borrador en eventos de salida del wizard
+- PCGL-164 — ACC.AJ.2.1.1 — Parámetros de sesión por canal y override por tenant (feature flag)
+- PCGL-165 — ACC.AJ.2.1.2 — Token refresh Firebase + token interno (web y backoffice) con reintentos
+- PCGL-166 — ACC.AJ.2.1.3 — Cierre automático por inactividad y redirección inmediata a login
+- PCGL-167 — ACC.AJ.2.1.4 — Logout por session lifetime (incluye caso sin redirección por expiración técnica)
+- PCGL-168 — ACC.AJ.2.1.5 — Blacklist por tenant: invalidación de tokens (Firebase + interno), auditoría e idempotencia
+- PCGL-169 — ACC.AJ.2.1.6 — Depuración automática y parametrizable de blacklist por tenant
+- PCGL-170 — ACC.AJ.2.1.7 — Invalidación de sesiones en todos los dispositivos por cambio de contraseña y cambio de rol
+- PCGL-171 — Inhabilitar la opción “Generar plantilla Excel” en la configuración del formulario
+- PCGL-172 — Opción de carga masiva inhabilitada con indicador “Próximamente”
+- PCGL-173 — Previsualización del formulario en la vista detallada del producto (tercera pestaña)
+
+### PCGL-35 — Burós_INFORNET
+- PCGL-24 — Buros_2_1 — Configuración de credenciales, endpoints, ambientes y WSDL Infornet
+- PCGL-26 — Buros_2_3 — Parseo de CDATA, normalización al modelo canónico y almacenamiento dual Infornet
+- PCGL-27 — Buros 2.4: Catalogos Infornet BD API Homologacion
+- PCGL-31 — Buros_2_2_Conector_SOAP_Busqueda_Estudio_Cadena
+- PCGL-33 — Buros_2_5_API_Trigger_Orquestacion_Cadena_Auditoria
+- PCGL-34 — Buros_2_6_Seeding_Arbol_Infornet_EstudioPersona
+- PCGL-182 — Buros_2_7_Vigencia_Cache_Respuestas_Infornet
+
+### PCGL-46 — Flujo_Simulaciones
+- PCGL-36 — BACK.1.1.AJUSTE — Comportamiento de credenciales de burós en creación de cuentas a clientes
+- PCGL-37 — BACK.6.1.AJUSTE — Comportamiento de credenciales de burós en el builder y editor de planes
+- PCGL-38 — CON.1.1 — Habilitar módulo de Conexiones en el sidebar del tenant
+- PCGL-39 — CON.1.2 — Administrador de Credenciales de Burós
+- PCGL-40 — CON.1.3 — URLs de ambientes de burós parametrizables
+- PCGL-41 — ORG.1.X — Permiso "Configurar credenciales de buró"
+- PCGL-42 — PROD.10.1.AJUSTE — Validación de credenciales de producción antes de publicar en estado Activo
+- PCGL-43 — HUs — Flujo de Simulaciones y Administrador de Credenciales de Burós
+- PCGL-44 — SIM.1 — Validación de credenciales previa a simulación en el Product Builder
+- PCGL-45 — SIM.2 — Validación de credenciales al enviar formulario en producto estado Test
+
+### PCGL-50 — Ajustes_flujo_listas
+- PCGL-47 — LIST.1.1.4 — Tipos de listas restrictivas: Lista Negra y Lista Blanca
+- PCGL-48 — LIST.1.1.5 — Agregar lista tipo Tabla (Tabla de decisión)
+- PCGL-49 — LIST.3.2 — Edición de lista tipo Tabla (Tabla de decisión)
+
+### PCGL-84 — DSL_Rule_Builder_Engine
+- PCGL-51 — Descripción funcional — DSLE15.3: Propagación automática de campos al formulario del producto
+- PCGL-53 — DSLE_1_2 — SpotlightSelector para elementos del nodo: crear, seleccionar existente y copiar al modificar
+- PCGL-54 — DSLE_1_3 — Color Final del Nodo — Modo por Defecto (primera política verdadera gana — evaluación secuencial)
+- PCGL-55 — DSLE_1_4 — Color Final del Nodo — Modo Personalizado (reglas condicionales configurables)
+- PCGL-56 — DSLE_1_5 — Configuración de Acciones por Resultado (semáforo: 4 colores con acción, destino y reason code)
+- PCGL-57 — DSLE_1_6 — Reason Codes — Selector con búsqueda Spotlight y creación inline
+- PCGL-58 — DSLE_1_7 — Tabla extensible de reason codes de error para color gris (`error_reason_codes`)
+- PCGL-59 — DSLE_2_10 — LOOKUP_MULTI: Búsqueda Multi-columna en Tablas de Decisión
+- PCGL-60 — DSLE_2_1 — Layout del Editor DSL Avanzado (modal full-screen dos carriles)
+- PCGL-62 — DSLE_2_3 — Sidebar de Orígenes — Campos y Catálogos
+- PCGL-63 — DSLE_2_4_v2 — Sidebar de Orígenes — Conexiones y Burós: disponibilidad condicionada al Nodo de Conexiones
+- PCGL-64 — DSLE_2_5 — Sidebar de Orígenes — Listas (AML/Negras/Blancas) y función COINCIDE
+- PCGL-65 — DSLE_2_6 — QuickSwitchers y Catálogos de Opciones Conocidas
+- PCGL-66 — DSLE_2_7 — Paleta de Funciones DSL
+- PCGL-68 — DSLE-2-9 — QuickSwitcher de buckets del vector histórico TUCA
+- PCGL-69 — DSLE_3_1 — Variables DSL: Sidebar y Editor de Variables
+- PCGL-70 — DSLE_3_2 — Constantes DSL: Sidebar y Creación Rápida
+- PCGL-71 — DSLE_4_1 — Nodo de Scoring: Modo Sin Ponderar (Scores Independientes)
+- PCGL-72 — DSLE_4_2 — Nodo de Scoring: Modo Scorecard Ponderado
+- PCGL-73 — cDSLE_4_3 — Variables DSL de Scoring y Sidebar de Scoring/Scorecards
+- PCGL-74 — DSLE_5_1 — Manifiesto de campos de entrada mínimos por buró y método (`buro_input_manifest`)
+- PCGL-75 — DSLE_5_1 — Validaciones de Expresión DSL en el Editor
+- PCGL-76 — DSLE_5_2 — Validaciones de Nodo, Acciones y Guardado del Builder
+- PCGL-77 — DSLE_6_1 — Flags de Uso de Burós y Listas por Nodo + Control de Modales DSL
+- PCGL-78 — DSLE_6_2 — Punto de Entrada Unificado Builder → DSL Editor Modal
+- PCGL-79 — DSLE_7_1 — Ajuste: Eliminación del Nodo Factor de Riesgo y actualización de la paleta del builder
+- PCGL-80 — DSLE_7_2 — Ajuste: Migración del editor de reglas lineal al Editor DSL Avanzado
+- PCGL-81 — DSLE_1_1_Estructura_del_Nodo_de_Politica_Unificado
+- PCGL-82 — DSLE_2_2_Sistema_de_Chips_y_Tokenizacion
+- PCGL-83 — DSLE_2_8_Catalogo_de_Funciones_DSL
+- PCGL-175 — DSLE_1_8_Nodo_KO_Configuracion_Modal
+- PCGL-176 — DSLE_1_9_Nodo_Segmentacion_Configuracion_Modal
+- PCGL-177 — DSLE_1_8_Nodo_KO_Configuracion_Modal
+- PCGL-178 — DSLE_1_9 — Nodo de Segmentación: Configuración del Modal (Segmentos, Destinos y Ruta por Defecto)
+- PCGL-179 — DSLE_8_1 — Persistencia y Generación de Identificadores de Nodo, Elemento y Regla
+
+### (sin épica)
+- PCGL-14 — Burós_TUCA
+- PCGL-35 — Burós_INFORNET
+- PCGL-46 — Flujo_Simulaciones
+- PCGL-50 — Ajustes_flujo_listas
+- PCGL-84 — DSL_Rule_Builder_Engine
+- PCGL-108 — Motor_de_evaluación
+- PCGL-121 — Nodo_Conexiones
+- PCGL-127 — Ajuste_flujo_homologación_campos
+- PCGL-139 — Módulo_Resultados
+- PCGL-174 — HU_Ajustes
+- PCGL-184 — Inicialización Motor
+- PCGL-185 — Intérprete DSL Expresiones Variables v2
+- PCGL-186 — Evaluación Funciones DSL Runtime v2
+- PCGL-187 — Resolución Credenciales Jerarquía
+- PCGL-188 — Configuración Credenciales TUCA
+- PCGL-189 — Conector STS Request Builder 3 Métodos
+- PCGL-190 — Parseo Normalización Almacenamiento Dual TUCA
+- PCGL-191 — API Trigger Contabilización Auditoría
+- PCGL-192 — Layout del Editor DSL Avanzado
+- PCGL-193 — Sistema de Chips y Tokenización
+- PCGL-194 — Sidebar Campos Básicos y Catálogos
+- PCGL-195 — Sidebar Conexiones Burós v2
+- PCGL-196 — Sidebar Listas y COINCIDE
+- PCGL-197 — QuickSwitchers y Catálogos de Opciones
+- PCGL-198 — Paleta de Funciones DSL
+- PCGL-199 — Catálogo de Funciones DSL
+- PCGL-200 — Variables DSL Creación y Sideba
+- PCGL-201 — Constantes DSL Creación y Sidebar
+- PCGL-202 — Habilitar Módulo Conexiones Sidebar
+- PCGL-203 — Administrador Credenciales Burós
+- PCGL-204 — URLs Ambientes Burós Parametrizables
+- PCGL-205 — Nodo Scoring Modo Sin Ponderar
+- PCGL-206 — Buros_1_4 — Catálogos TUCA: persistencia en BD, seed data, API de consulta y homologación de marcas del vector histórico
+- PCGL-207 — Buros_1_6_Seeding_Arbol_TUCA_Metodo11_RHC
+- PCGL-208 — Buros_2_1 — Configuración de credenciales, endpoints, ambientes y WSDL Infornet
+- PCGL-209 — Buros_2_1_Configuracion_Credenciales_Endpoints_Ambientes_Infornet
+- PCGL-211 — Buros_2_2_Conector_SOAP_Busqueda_Estudio_Cadena
+- PCGL-212 — Buros_2_3 — Parseo de CDATA, normalización al modelo canónico y almacenamiento dual Infornet
+- PCGL-213 — Buros 2.4: Catalogos Infornet BD API Homologacion
+- PCGL-214 — Buros_2_5_API_Trigger_Orquestacion_Cadena_Auditoria
+- PCGL-215 — Invocación Burós Orquestación Reintentos
+- PCGL-216 — MOTOR_6_v2 — Interpretación de Respuestas de Burós: output estructurado SituacionRespuesta para el Nodo de Conexiones
+- PCGL-217 — DSLE-2-9 — QuickSwitcher de buckets del vector histórico TUCA
+- PCGL-218 — DSLE_4_2 — Nodo de Scoring: Modo Scorecard Ponderado
+- PCGL-219 — DSLE_4_3 — Variables DSL de Scoring y Sidebar de Scoring/Scorecards
+- PCGL-220 — PROD.CX.1 — Paleta de nodos: incorporación del Nodo de Conexiones en primera posición
+- PCGL-221 — PROD.CX.2 — Creación y representación visual del Nodo de Conexiones en el canvas del builder
+- PCGL-222 — PROD.CX.3 — Modal de configuración del Nodo de Conexiones: nombre, selector de burós y comportamiento por situación
+- PCGL-223 — PROD.CX.3A — Modal de configuración del Nodo de Conexiones: nombre del nodo y selector de burós/conexiones
+- PCGL-224 — PROD.CX.3B — Modal de configuración del Nodo de Conexiones: comportamiento por situación (semáforo, acción, RC inline y nodo destino)
+- PCGL-225 — PROD.CX.3A_v2 — Modal de configuración del Nodo de Conexiones: restricción de unicidad de burós por flujo en el selector
+- PCGL-226 — DSLE_2_10 — LOOKUP_MULTI: Búsqueda Multi-columna en Tablas de Decisión
+- PCGL-227 — DSLE_5_1 — Validaciones de Expresión DSL en el Editor
+- PCGL-228 — DSLE_5_1 — Manifiesto de campos de entrada mínimos por buró y método (`buro_input_manifest`)
+- PCGL-229 — DSLE_6_2 — Punto de Entrada Unificado Builder → DSL Editor Modal
+- PCGL-230 — DSLE_1_6 — Reason Codes — Selector con búsqueda Spotlight y creación inline
+- PCGL-231 — DSLE_5_2 — Validaciones de Nodo, Acciones y Guardado del Builder
+
+## Por sprint
+
+### PCGL Sprint 1
+PCGL-3, PCGL-4, PCGL-5, PCGL-7, PCGL-38, PCGL-39, PCGL-40, PCGL-60, PCGL-62, PCGL-63, PCGL-64, PCGL-65, PCGL-66, PCGL-69, PCGL-70, PCGL-71, PCGL-82, PCGL-83, PCGL-93, PCGL-102, PCGL-103, PCGL-104, PCGL-184, PCGL-185, PCGL-186, PCGL-187, PCGL-188, PCGL-189, PCGL-190, PCGL-191, PCGL-192, PCGL-193, PCGL-194, PCGL-195, PCGL-196, PCGL-197, PCGL-198, PCGL-199, PCGL-200, PCGL-201, PCGL-202, PCGL-203, PCGL-204, PCGL-205
+
+### PCGL Sprint 2
+PCGL-1, PCGL-6, PCGL-13, PCGL-24, PCGL-26, PCGL-27, PCGL-31, PCGL-33, PCGL-57, PCGL-59, PCGL-68, PCGL-72, PCGL-73, PCGL-74, PCGL-75, PCGL-78, PCGL-94, PCGL-96, PCGL-109, PCGL-110, PCGL-111, PCGL-112, PCGL-113, PCGL-114, PCGL-206, PCGL-207, PCGL-208, PCGL-209, PCGL-211, PCGL-212, PCGL-213, PCGL-214, PCGL-215, PCGL-216, PCGL-217, PCGL-218, PCGL-219, PCGL-220, PCGL-221, PCGL-222, PCGL-223, PCGL-224, PCGL-225, PCGL-226, PCGL-227, PCGL-228, PCGL-229, PCGL-230
+
+### (sin sprint asignado)
+PCGL-9, PCGL-10, PCGL-14, PCGL-34, PCGL-35, PCGL-36, PCGL-37, PCGL-41, PCGL-42, PCGL-43, PCGL-44, PCGL-45, PCGL-46, PCGL-47, PCGL-48, PCGL-49, PCGL-50, PCGL-51, PCGL-53, PCGL-54, PCGL-55, PCGL-56, PCGL-58, PCGL-76, PCGL-77, PCGL-79, PCGL-80, PCGL-81, PCGL-84, PCGL-85, PCGL-86, PCGL-90, PCGL-95, PCGL-100, PCGL-101, PCGL-105, PCGL-106, PCGL-107, PCGL-108, PCGL-115, PCGL-116, PCGL-117, PCGL-118, PCGL-119, PCGL-120, PCGL-121, PCGL-122, PCGL-123, PCGL-124, PCGL-125, PCGL-126, PCGL-127, PCGL-128, PCGL-129, PCGL-130, PCGL-131, PCGL-132, PCGL-133, PCGL-134, PCGL-135, PCGL-136, PCGL-137, PCGL-138, PCGL-139, PCGL-140, PCGL-141, PCGL-142, PCGL-143, PCGL-144, PCGL-145, PCGL-147, PCGL-148, PCGL-149, PCGL-150, PCGL-151, PCGL-152, PCGL-153, PCGL-154, PCGL-155, PCGL-156, PCGL-157, PCGL-158, PCGL-159, PCGL-160, PCGL-161, PCGL-162, PCGL-163, PCGL-164, PCGL-165, PCGL-166, PCGL-167, PCGL-168, PCGL-169, PCGL-170, PCGL-171, PCGL-172, PCGL-173, PCGL-174, PCGL-175, PCGL-176, PCGL-177, PCGL-178, PCGL-179, PCGL-180, PCGL-181, PCGL-182, PCGL-183, PCGL-231
+
