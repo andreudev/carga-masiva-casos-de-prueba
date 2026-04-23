@@ -1,6 +1,6 @@
 # Patrones destilados del proyecto
 
-_Última actualización: 2026-04-22T01:37:04Z_
+_Última actualización: 2026-04-23T20:53:10Z_
 _Análisis sobre: 22 HUs con tests.md, 156 casos de prueba_
 
 > Destilado estadístico de `workspace/*/tests.md`. Sirve como contexto condensado

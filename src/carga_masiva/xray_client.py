@@ -87,7 +87,7 @@ class JiraLinker:
         )
 
     def link_test_to_requirement(
-        self, test_key: str, requirement_key: str, link_type: str = "Tests"
+        self, test_key: str, requirement_key: str, link_type: str = "Test"
     ) -> None:
         r = self._client.post(
             f"{self._base_url}/rest/api/3/issueLink",

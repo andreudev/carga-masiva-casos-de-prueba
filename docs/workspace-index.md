@@ -1,6 +1,6 @@
 # Índice del workspace
 
-_Última actualización: 2026-04-22T01:35:24Z_
+_Última actualización: 2026-04-23T20:53:10Z_
 _HUs en workspace: 22_
 
 > Complementa a `docs/backlog.md` (índice de Jira) mostrando solo lo
@@ -13,13 +13,13 @@ _HUs en workspace: 22_
 - Con HU.md descargada: **22**
 - Con tests.md generado: **22** (total 156 casos)
 - Con tests.json listo: **22**
-- Con import ejecutado (import_result.json): **0**
+- Con import ejecutado (import_result.json): **1**
 
 ## Estado por HU
 
 | HU | Título | HU | tests.md | tests.json | Adjuntos | Última mod |
 | --- | --- | --- | --- | --- | --- | --- |
-| PCGL-3 | Buros_1_1 — Configuración de credenciales, endpoints, ambientes y feature fla… | ✓ | ✓ (7 CP) | ✓ (7) | — | 2026-04-22 01:35 |
+| PCGL-3 | Buros_1_1 — Configuración de credenciales, endpoints, ambientes y feature fla… | ✓ | ✓ (7 CP) | ✓ (7) | — | 2026-04-23 20:53 |
 | PCGL-4 | Buros_1_2 — Conector STS: construcción de request XML, consulta y manejo de e… | ✓ | ✓ (7 CP) | ✓ (7) | — | 2026-04-22 00:19 |
 | PCGL-5 | Buros_1_3 — Parseo, normalización al modelo canónico y almacenamiento dual | ✓ | ✓ (7 CP) | ✓ (7) | — | 2026-04-22 00:19 |
 | PCGL-7 | Buros_1_5 — API trigger de consulta al buró, contabilización y auditoría | ✓ | ✓ (6 CP) | ✓ (6) | — | 2026-04-22 00:26 |
