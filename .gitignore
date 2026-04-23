@@ -8,3 +8,10 @@ build/
 .pytest_cache/
 
 workspace/
+
+# Re-incluir .claude/skills/ (el ~/.gitignore_global global ignora .claude/).
+# settings.local.json se mantiene ignorado porque es local de cada máquina.
+!.claude/
+!.claude/skills/
+!.claude/skills/**
+.claude/settings.local.json
