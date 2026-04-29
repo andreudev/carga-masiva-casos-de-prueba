@@ -65,6 +65,27 @@ class XrayClient:
             time.sleep(poll_interval)
         raise TimeoutError(f"Xray import job {job_id} no terminó en {poll_timeout}s")
 
+    def add_tests_to_execution(self, exec_issue_id: str, test_issue_ids: list[str]) -> dict:
+        """Añade tests (por issue ID de Jira) a un Test Execution vía GraphQL de Xray Cloud."""
+        ids_literal = ", ".join(f'"{tid}"' for tid in test_issue_ids)
+        query = (
+            "mutation {\n"
+            f'  addTestsToTestExecution(issueId: "{exec_issue_id}", testIssueIds: [{ids_literal}]) {{\n'
+            "    addedTests\n"
+            "    warning\n"
+            "  }\n"
+            "}"
+        )
+        r = self._client.post(
+            f"{self._base_url}/api/v2/graphql",
+            json={"query": query},
+        )
+        r.raise_for_status()
+        data = r.json()
+        if data.get("errors"):
+            raise RuntimeError(f"Xray GraphQL error: {data['errors']}")
+        return data.get("data", {}).get("addTestsToTestExecution", {})
+
     def close(self) -> None:
         self._client.close()
 
@@ -98,6 +119,25 @@ class JiraLinker:
             },
         )
         r.raise_for_status()
+
+    def create_issue(
+        self,
+        project_key: str,
+        issuetype_name: str,
+        summary: str,
+    ) -> dict:
+        r = self._client.post(
+            f"{self._base_url}/rest/api/3/issue",
+            json={
+                "fields": {
+                    "project": {"key": project_key},
+                    "issuetype": {"name": issuetype_name},
+                    "summary": summary,
+                }
+            },
+        )
+        r.raise_for_status()
+        return r.json()
 
     def close(self) -> None:
         self._client.close()

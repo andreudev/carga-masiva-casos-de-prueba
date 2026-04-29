@@ -38,6 +38,65 @@ def _auto_refresh_index() -> None:
         typer.echo(f"  (aviso: no se pudo actualizar patterns: {e})", err=True)
 
 
+def _hu_title_from_md(hu_dir: Path) -> str | None:
+    md = hu_dir / "HU.md"
+    if not md.exists():
+        return None
+    lines = md.read_text().splitlines()
+    if not lines:
+        return None
+    first = lines[0].lstrip("#").strip()
+    if " — " in first:
+        return first.split(" — ", 1)[1].strip()
+    return first or None
+
+
+def _execution_issuetype() -> str:
+    return os.environ.get("XRAY_EXECUTION_ISSUETYPE", "Test Execution")
+
+
+def _create_execution(
+    hu_key: str,
+    project_key: str,
+    test_keys: list[str],
+    test_ids: list[str],
+    hu_dir: Path,
+) -> dict:
+    """Crea un Test Execution en Jira con summary 'Ejecución | <HU> | <título>' y le añade los tests vía Xray GraphQL."""
+    title = _hu_title_from_md(hu_dir) or hu_key
+    summary = f"Ejecución | {hu_key} | {title}"
+    linker = JiraLinker()
+    link_warning: str | None = None
+    try:
+        te = linker.create_issue(project_key, _execution_issuetype(), summary)
+        te_key = te["key"]
+        te_id = te["id"]
+        try:
+            linker.link_test_to_requirement(te_key, hu_key)
+        except Exception as e:
+            link_warning = f"TE creado pero no se pudo enlazar a {hu_key}: {e}"
+    finally:
+        linker.close()
+    xray = XrayClient()
+    try:
+        gql = xray.add_tests_to_execution(te_id, test_ids)
+    finally:
+        xray.close()
+    record = {
+        "execution_key": te_key,
+        "execution_id": te_id,
+        "summary": summary,
+        "linked_to": hu_key,
+        "tests": test_keys,
+        "test_ids": test_ids,
+        "graphql_result": gql,
+    }
+    if link_warning:
+        record["link_warning"] = link_warning
+    (hu_dir / "execution_result.json").write_text(json.dumps(record, indent=2))
+    return record
+
+
 def _resolve_project(explicit: str | None, hu_key: str | None = None) -> str:
     if explicit:
         return explicit.upper()
@@ -340,6 +399,78 @@ def convert_batch(
         _auto_refresh_index()
 
 
+def _import_hu(
+    hu_key: str,
+    project_key: str,
+    path: Path,
+    link: bool,
+    create_execution: bool,
+    verbose: bool = True,
+) -> dict:
+    """Sube tests.json a Xray, los enlaza a la HU y opcionalmente crea Test Execution.
+    Retorna dict con: created_keys, execution_key (o None), errors."""
+    tests = json.loads(path.read_text())
+    if not isinstance(tests, list) or not tests:
+        raise ValueError(f"{path} debe ser un array JSON no vacío.")
+
+    if verbose:
+        typer.echo(f"Importando {len(tests)} tests a proyecto {project_key}...")
+    xray = XrayClient()
+    try:
+        result = xray.import_tests_bulk(tests, project_key=project_key)
+    finally:
+        xray.close()
+
+    if verbose:
+        typer.echo(f"Estado del job: {result.get('status')}")
+    issues = result.get("result", {}).get("issues", []) or result.get("issues", [])
+    created_keys = [i.get("key") for i in issues if i.get("key")]
+    created_ids = [str(i.get("id")) for i in issues if i.get("id")]
+    if verbose:
+        typer.echo(f"Tests creados: {created_keys or '—'}")
+
+    (path.parent / "import_result.json").write_text(json.dumps(result, indent=2))
+
+    errors: list[str] = []
+
+    if link and created_keys:
+        linker = JiraLinker()
+        try:
+            for key in created_keys:
+                try:
+                    linker.link_test_to_requirement(key, hu_key)
+                    if verbose:
+                        typer.echo(f"  {key} → Tests → {hu_key}")
+                except Exception as e:
+                    msg = f"link {key}: {e}"
+                    errors.append(msg)
+                    typer.echo(f"  fallo al enlazar {key}: {e}", err=True)
+        finally:
+            linker.close()
+
+    execution_key: str | None = None
+    if create_execution and created_keys:
+        try:
+            record = _create_execution(
+                hu_key, project_key, created_keys, created_ids, path.parent
+            )
+            execution_key = record["execution_key"]
+            if verbose:
+                typer.echo(
+                    f"  Test Execution {record['execution_key']} creado con "
+                    f"{len(created_keys)} test(s): {record['summary']}"
+                )
+        except Exception as e:
+            errors.append(f"execution: {e}")
+            typer.echo(f"  fallo al crear Test Execution: {e}", err=True)
+
+    return {
+        "created_keys": created_keys,
+        "execution_key": execution_key,
+        "errors": errors,
+    }
+
+
 @app.command(name="import")
 def import_tests(
     hu_key: str = typer.Argument(..., help="HU-KEY asociada, ej. PCGL-123"),
@@ -348,6 +479,11 @@ def import_tests(
         None, "--file", "-f", help="Ruta al JSON (default: workspace/<HU-KEY>/tests.json)"
     ),
     link: bool = typer.Option(True, help="Enlazar los tests creados a la HU con 'Tests'"),
+    create_execution: bool = typer.Option(
+        True,
+        "--execution/--no-execution",
+        help="Crear un Test Execution en el mismo proyecto y agregarle los tests subidos",
+    ),
 ) -> None:
     """Importa los tests del JSON a Xray Cloud y los enlaza a la HU."""
     project_key = _resolve_project(project, hu_key)
@@ -355,36 +491,168 @@ def import_tests(
     if not path.exists():
         raise typer.BadParameter(f"No existe {path}. Ejecuta primero la skill `tc-conversor`.")
 
-    tests = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(tests, list) or not tests:
-        raise typer.BadParameter(f"{path} debe ser un array JSON no vacío.")
-
-    typer.echo(f"Importando {len(tests)} tests a proyecto {project_key}...")
-    xray = XrayClient()
     try:
-        result = xray.import_tests_bulk(tests, project_key=project_key)
-    finally:
-        xray.close()
-
-    typer.echo(f"Estado del job: {result.get('status')}")
-    issues = result.get("result", {}).get("issues", []) or result.get("issues", [])
-    created_keys = [i.get("key") for i in issues if i.get("key")]
-    typer.echo(f"Tests creados: {created_keys or '—'}")
-
-    (path.parent / "import_result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    if link and created_keys:
-        linker = JiraLinker()
-        try:
-            for key in created_keys:
-                try:
-                    linker.link_test_to_requirement(key, hu_key)
-                    typer.echo(f"  {key} → Tests → {hu_key}")
-                except Exception as e:
-                    typer.echo(f"  fallo al enlazar {key}: {e}", err=True)
-        finally:
-            linker.close()
+        _import_hu(hu_key, project_key, path, link, create_execution)
+    except ValueError as e:
+        raise typer.BadParameter(str(e))
     _auto_refresh_index()
+
+
+@app.command("import-batch")
+def import_batch(
+    keys: str | None = typer.Option(
+        None, "--keys", help="Restringir a HU-KEYs separadas por coma (ej. PCGL-3,PCGL-4)"
+    ),
+    project: str | None = typer.Option(None, "--project", "-p"),
+    link: bool = typer.Option(True, help="Enlazar tests creados a la HU con 'Tests'"),
+    create_execution: bool = typer.Option(
+        True,
+        "--execution/--no-execution",
+        help="Crear Test Execution por HU y agregarle los tests subidos",
+    ),
+    force: bool = typer.Option(
+        False, "--force", "-f", help="Reimportar aunque exista import_result.json"
+    ),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="Solo lista las HUs que se importarían"
+    ),
+) -> None:
+    """Sube en lote todos los tests.json del workspace a Xray (idempotente: salta los ya importados)."""
+    if not WORKSPACE.exists():
+        typer.echo("No existe el directorio workspace/ aún.")
+        return
+
+    only: set[str] | None = None
+    if keys:
+        only = {k.strip().upper() for k in keys.split(",") if k.strip()}
+
+    candidates: list[tuple[str, Path]] = []
+    skipped: list[str] = []
+    for d in sorted(WORKSPACE.iterdir(), key=lambda p: p.name):
+        if not d.is_dir():
+            continue
+        if only is not None and d.name.upper() not in only:
+            continue
+        json_path = d / "tests.json"
+        if not json_path.exists():
+            continue
+        if (d / "import_result.json").exists() and not force:
+            skipped.append(d.name)
+            continue
+        candidates.append((d.name, json_path))
+
+    if skipped:
+        typer.echo(f"Saltadas (ya con import_result.json, usa --force para reimportar): {len(skipped)}")
+        for k in skipped:
+            typer.echo(f"  - {k}")
+
+    if not candidates:
+        typer.echo("No hay HUs pendientes de importar.")
+        return
+
+    typer.echo(f"\nA importar: {len(candidates)} HU(s)")
+    for hu_key, _ in candidates:
+        typer.echo(f"  - {hu_key}")
+    if dry_run:
+        return
+
+    succeeded: list[str] = []
+    failed: list[tuple[str, str]] = []
+    for hu_key, json_path in candidates:
+        proj = _resolve_project(project, hu_key)
+        typer.echo(f"\n=== {hu_key} ===")
+        try:
+            r = _import_hu(hu_key, proj, json_path, link, create_execution)
+            tag = f"{len(r['created_keys'])} tests"
+            if r["execution_key"]:
+                tag += f", TE {r['execution_key']}"
+            if r["errors"]:
+                tag += f", {len(r['errors'])} aviso(s)"
+            typer.echo(f"  ✓ {hu_key} — {tag}")
+            succeeded.append(hu_key)
+        except Exception as e:
+            typer.echo(f"  FALLÓ {hu_key}: {e}", err=True)
+            failed.append((hu_key, str(e)))
+
+    typer.echo(f"\nImportadas: {len(succeeded)}  |  Fallidas: {len(failed)}")
+    for k, err in failed:
+        typer.echo(f"  FALLÓ {k}: {err}", err=True)
+    if succeeded:
+        _auto_refresh_index()
+
+
+@app.command("executions-sync")
+def executions_sync(
+    keys: str | None = typer.Option(
+        None, "--keys", help="Restringir a HU-KEYs separadas por coma (ej. PCGL-3,PCGL-4)"
+    ),
+    project: str | None = typer.Option(None, "--project", "-p"),
+    force: bool = typer.Option(
+        False, "--force", "-f", help="Recrear el Test Execution aunque ya exista execution_result.json"
+    ),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="Solo lista las HUs que necesitarían Test Execution"
+    ),
+) -> None:
+    """Crea Test Executions para HUs cuyos tests ya se subieron pero no tienen ejecución."""
+    if not WORKSPACE.exists():
+        typer.echo("No existe el directorio workspace/ aún.")
+        return
+
+    only: set[str] | None = None
+    if keys:
+        only = {k.strip().upper() for k in keys.split(",") if k.strip()}
+
+    candidates: list[tuple[str, list[str], list[str]]] = []
+    for d in sorted(WORKSPACE.iterdir(), key=lambda p: p.name):
+        if not d.is_dir():
+            continue
+        if only is not None and d.name.upper() not in only:
+            continue
+        import_file = d / "import_result.json"
+        if not import_file.exists():
+            continue
+        if (d / "execution_result.json").exists() and not force:
+            continue
+        try:
+            data = json.loads(import_file.read_text())
+        except Exception as e:
+            typer.echo(f"  aviso: {d.name} import_result.json ilegible: {e}", err=True)
+            continue
+        issues = data.get("result", {}).get("issues", []) or data.get("issues", [])
+        test_keys = [i.get("key") for i in issues if i.get("key")]
+        test_ids = [str(i.get("id")) for i in issues if i.get("id")]
+        if not test_keys or not test_ids:
+            continue
+        candidates.append((d.name, test_keys, test_ids))
+
+    if not candidates:
+        typer.echo("No hay HUs pendientes de Test Execution.")
+        return
+
+    typer.echo(f"HUs sin Test Execution: {len(candidates)}")
+    for hu_key, test_keys, _ in candidates:
+        typer.echo(f"  - {hu_key} ({len(test_keys)} tests)")
+    if dry_run:
+        return
+
+    created: list[str] = []
+    failed: list[tuple[str, str]] = []
+    for hu_key, test_keys, test_ids in candidates:
+        proj = _resolve_project(project, hu_key)
+        try:
+            record = _create_execution(
+                hu_key, proj, test_keys, test_ids, WORKSPACE / hu_key
+            )
+            typer.echo(f"  ✓ {hu_key} → {record['execution_key']} ({len(test_keys)} tests)")
+            created.append(hu_key)
+        except Exception as e:
+            typer.echo(f"  FALLÓ {hu_key}: {e}", err=True)
+            failed.append((hu_key, str(e)))
+
+    typer.echo(f"\nCreadas: {len(created)}  |  Fallidas: {len(failed)}")
+    if created:
+        _auto_refresh_index()
 
 
 if __name__ == "__main__":
