@@ -44,7 +44,7 @@ def _resolve_project(explicit: str | None, hu_key: str | None = None) -> str:
     if hu_key and "-" in hu_key:
         return hu_key.split("-", 1)[0].upper()
     if ACTIVE_FILE.exists():
-        return ACTIVE_FILE.read_text().strip().upper()
+        return ACTIVE_FILE.read_text(encoding="utf-8").strip().upper()
     env = os.environ.get("JIRA_PROJECT_KEY")
     if env:
         return env.upper()
@@ -57,14 +57,14 @@ def _resolve_project(explicit: str | None, hu_key: str | None = None) -> str:
 @app.command()
 def use(project_key: str) -> None:
     """Fija el proyecto Jira/Xray activo para esta carpeta."""
-    ACTIVE_FILE.write_text(project_key.upper())
+    ACTIVE_FILE.write_text(project_key.upper(), encoding="utf-8")
     typer.echo(f"Proyecto activo: {project_key.upper()} (guardado en {ACTIVE_FILE})")
 
 
 @app.command()
 def whoami() -> None:
     """Muestra el proyecto activo y credenciales cargadas (sin revelar secretos)."""
-    active = ACTIVE_FILE.read_text().strip() if ACTIVE_FILE.exists() else "—"
+    active = ACTIVE_FILE.read_text(encoding="utf-8").strip() if ACTIVE_FILE.exists() else "—"
     typer.echo(f"Proyecto activo: {active}")
     typer.echo(f"JIRA_BASE_URL:  {os.environ.get('JIRA_BASE_URL', '—')}")
     typer.echo(f"JIRA_EMAIL:     {os.environ.get('JIRA_EMAIL', '—')}")
@@ -94,7 +94,7 @@ def fetch(
         issue = client.get_issue(hu_key)
         out_dir = WORKSPACE / issue.key
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "HU.md").write_text(issue_to_markdown(issue))
+        (out_dir / "HU.md").write_text(issue_to_markdown(issue), encoding="utf-8")
         typer.echo(f"HU guardada en {out_dir / 'HU.md'}")
 
         if not no_attachments and issue.attachments:
@@ -186,7 +186,7 @@ def fetch_batch(
                 continue
             out_dir = WORKSPACE / issue.key
             out_dir.mkdir(parents=True, exist_ok=True)
-            (out_dir / "HU.md").write_text(issue_to_markdown(issue))
+            (out_dir / "HU.md").write_text(issue_to_markdown(issue), encoding="utf-8")
             fetched.append(issue.key)
 
             line = f"  ✓ {issue.key} — {issue.summary[:70]}"
@@ -355,7 +355,7 @@ def import_tests(
     if not path.exists():
         raise typer.BadParameter(f"No existe {path}. Ejecuta primero la skill `tc-conversor`.")
 
-    tests = json.loads(path.read_text())
+    tests = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(tests, list) or not tests:
         raise typer.BadParameter(f"{path} debe ser un array JSON no vacío.")
 
@@ -371,7 +371,7 @@ def import_tests(
     created_keys = [i.get("key") for i in issues if i.get("key")]
     typer.echo(f"Tests creados: {created_keys or '—'}")
 
-    (path.parent / "import_result.json").write_text(json.dumps(result, indent=2))
+    (path.parent / "import_result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
 
     if link and created_keys:
         linker = JiraLinker()

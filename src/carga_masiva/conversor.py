@@ -215,7 +215,7 @@ def convert_hu_dir(hu_dir: Path, force: bool = False) -> ConversionResult:
         result.output_path = tests_json
         return result
 
-    content = tests_md.read_text()
+    content = tests_md.read_text(encoding="utf-8")
     parsed_cps, blocked = parse_tests_md(content)
     result.total_blocks = len(parsed_cps) + blocked
     result.blocked = blocked
@@ -227,7 +227,7 @@ def convert_hu_dir(hu_dir: Path, force: bool = False) -> ConversionResult:
 
     serialized = json.dumps(tests_out, ensure_ascii=False, indent=2)
     json.loads(serialized)
-    tests_json.write_text(serialized)
+    tests_json.write_text(serialized, encoding="utf-8")
 
     result.converted = len(tests_out)
     result.tests = tests_out

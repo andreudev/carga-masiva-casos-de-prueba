@@ -27,7 +27,7 @@ CP_HEADER_RE = re.compile(r"^\[CP-[A-Za-z0-9_\-]+\]\s*$")
 
 def _hu_title(hu_md: Path) -> str:
     try:
-        for line in hu_md.read_text().splitlines():
+        for line in hu_md.read_text(encoding="utf-8").splitlines():
             m = HU_TITLE_RE.match(line.strip())
             if m:
                 return m.group(2).strip()
@@ -43,7 +43,7 @@ def _hu_title(hu_md: Path) -> str:
 def _count_cps(tests_md: Path) -> int:
     try:
         return sum(
-            1 for line in tests_md.read_text().splitlines()
+            1 for line in tests_md.read_text(encoding="utf-8").splitlines()
             if CP_HEADER_RE.match(line.strip())
         )
     except Exception:
@@ -52,7 +52,7 @@ def _count_cps(tests_md: Path) -> int:
 
 def _count_tests_json(tests_json: Path) -> int:
     try:
-        data = json.loads(tests_json.read_text())
+        data = json.loads(tests_json.read_text(encoding="utf-8"))
         return len(data) if isinstance(data, list) else 0
     except Exception:
         return 0
@@ -166,5 +166,5 @@ def write_index() -> tuple[Path, int]:
     rows = collect_workspace_state()
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = DOCS_DIR / INDEX_FILENAME
-    out_path.write_text(render_index(rows))
+    out_path.write_text(render_index(rows), encoding="utf-8")
     return out_path, len(rows)

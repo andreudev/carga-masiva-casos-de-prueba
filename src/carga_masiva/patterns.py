@@ -63,7 +63,7 @@ def collect_patterns() -> dict:
         tests_md = d / "tests.md"
         if not tests_md.exists():
             continue
-        content = tests_md.read_text()
+        content = tests_md.read_text(encoding="utf-8")
         blocks = _split_cp_blocks(content)
         if not blocks:
             continue
@@ -229,5 +229,5 @@ def write_patterns() -> tuple[Path, int, int]:
     data = collect_patterns()
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = DOCS_DIR / PATTERNS_FILENAME
-    out_path.write_text(render_patterns_md(data))
+    out_path.write_text(render_patterns_md(data), encoding="utf-8")
     return out_path, data.get("total_hus", 0), data.get("total_cps", 0)

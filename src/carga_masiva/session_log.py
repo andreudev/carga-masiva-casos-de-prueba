@@ -30,7 +30,7 @@ def _ensure_file() -> Path:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     out = DOCS_DIR / SESSION_LOG_FILENAME
     if not out.exists():
-        out.write_text(HEADER)
+        out.write_text(HEADER, encoding="utf-8")
     return out
 
 

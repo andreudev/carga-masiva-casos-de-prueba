@@ -166,5 +166,5 @@ def render_backlog_md(project_key: str, summaries: list[dict]) -> str:
 def write_backlog(project_key: str, summaries: list[dict]) -> Path:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = DOCS_DIR / BACKLOG_FILENAME
-    out_path.write_text(render_backlog_md(project_key, summaries))
+    out_path.write_text(render_backlog_md(project_key, summaries), encoding="utf-8")
     return out_path
